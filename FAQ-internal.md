@@ -85,6 +85,25 @@ See [Share a File](https://ticrypt.com/docs/user-guide/vault/files/share) and [V
 
 ---
 
+**Q: How do I find a file in the Vault?**
+
+Use the search box at the top of the Vault page, next to the Vault title.  Click it and type part of the file's name; the matches appear in the file list as you type.
+
+- **Names only.**  The search matches file and folder names, not what is inside the files.
+- **Several words** find names that contain all of them, in any order.
+- **Where it looks.**  Every Vault section and group folder you can open (My Files, Inboxes, Shared With Me, Trash and your groups' folders), or only the places you choose with the **Location** filter.  It does not search a VM's files or My Computer, and the box is hidden while those are shown.
+- **Filters.**  **Type** (for example PDFs or Spreadsheets), **Location** and **Project** narrow the matches.
+- **Results behave like the folder they are in.**  Double-click a match to open it.  You cannot open anything you could not already open by browsing, and a match from a project you are not active in is refused.
+- Each location shows at most its first 50 matches when you type words; type more of the name to narrow them down.
+
+If the search box does not appear, you may be missing a permission (see below).  See [Vault Search](https://ticrypt.com/docs/user-guide/vault/search).
+
+> **TO CONFIRM WITH THE SYSADMIN:** That the researcher profile has the permission **View their directories and their groups' directories**; without it, the search box is not shown.
+
+> **NEEDS TO BE TESTED:** That the search box appears for a researcher account at BU and finds files in My Files and in a group folder.
+
+---
+
 ## User Account Management
 
 **Q: When I log into tiCrypt, a notice appeared indicating permissions have changed on my account. What does this mean?**
@@ -316,7 +335,7 @@ Drives are mounted under `/drives/`.  The first drive attached to the VM is the 
 
 **Q: Is there a limit on how many drives I can create?**
 
-The vendor documentation does not state a maximum number of drives.  Each drive's capacity counts against your team's storage quota, and the Create button stays inactive when the quota is used up.  See [Create a New Drive](https://ticrypt.com/docs/user-guide/virtual-machines/create-and-manage-drives#create-a-new-drive).  *(To confirm with the sysadmin: any BU limit on drive count or size.)*
+The vendor documentation does not state a maximum number of drives.  Each drive's capacity counts against your team's storage quota, and the Create button stays inactive when the quota is used up.  The team quota counts the files of the whole team, so a teammate's data can use up space you expected to have.  See [Create a New Drive](https://ticrypt.com/docs/user-guide/virtual-machines/create-and-manage-drives#create-a-new-drive).  *(To confirm with the sysadmin: any BU limit on drive count or size.)*
 
 ---
 
@@ -382,7 +401,7 @@ The storage capacity of the drive is specified when creating the drive.  It cann
 When you click **Start VM**, tiCrypt checks things in order and stops at the first failure:
 
 - **Private key:** your key must be unlocked, and tiCrypt may ask for your password.
-- **Quota:** your team's or your own quota has too few cores, memory or devices left ("You need N cores but only have M available").
+- **Quota:** your team's quota has too few cores, memory or devices left ("You need N cores but only have M available").  A VM also will not start if it would go over a device quota, such as a limit on GPUs ("Total devices" or a tag like "Any: gpu").
 - **Project:** "Your membership is not active in this VM configuration's project."  Ask a project manager or admin to add you or renew your membership.
 - **Repeat press:** wait 3 seconds between presses of the start button.
 - **State or home drive:** the configuration must be stopped and have a home drive.
@@ -397,7 +416,7 @@ If the problem is with a drive, a **drive problems** prompt lists the affected d
 
 If the VM fails while starting, the task shows "Failed at" with a reason, such as the home drive being attached elsewhere or not shared with you, or exceeding your team's core or memory limit.  See [Connect and Access](https://ticrypt.com/docs/user-guide/virtual-machines/connect-and-access) for the full list.
 
-> **TO CONFIRM WITH THE SYSADMIN:** BU's team quota values, and who to contact for a quota increase.
+> **TO CONFIRM WITH THE SYSADMIN:** BU's team quota values, any device (GPU) quotas, and who to contact for a quota increase.
 
 ---
 
