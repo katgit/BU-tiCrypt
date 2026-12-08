@@ -416,6 +416,38 @@ If the problem is with a drive, a **drive problems** prompt lists the affected d
 
 If the VM fails while starting, the task shows "Failed at" with a reason, such as the home drive being attached elsewhere or not shared with you, or exceeding your team's core or memory limit.  See [Connect and Access](https://ticrypt.com/docs/user-guide/virtual-machines/connect-and-access) for the full list.
 
+> **TO CONFIRM WITH THE SYSADMIN:** BU's team quota values, and who to contact for a quota increase.
+
+---
+
+**Q: I transferred a folder from the Vault to a VM and the transfer finished, but the task shows warnings like "Skipping ...: the VM project (...) is not the same as or a descendant of the file project (...)".  What does it mean?**
+
+The files are tagged with a project, and the VM is in a different project.  tiCrypt only copies a project-tagged file to a VM whose project is the same as, or a descendant of, the file's project.  Each file that fails this check is skipped, with one warning per file.
+
+For example, transferring the folder `mghpcc20260529b` (tagged **rcs-ys1**) to the VM `ys-testvm1` (project **rcs-app1**) ended like this:
+
+- The task in the **Tasks** panel shows the transfer name, for example "Transferring from Vault to ys-testvm1", the folder name and **2 warning(s)**.
+- Opening the task shows the banner **Finished with 2 warnings (listed below)**, followed by the versions (frontend, backend, Connect).
+- The log lists one line per skipped file, with a timestamp:
+
+```
+Skipping /mghpcc20260529b/1154.jpg (663.8 KB): the VM project (rcs-app1) is not the same as or a descendant of the file project (rcs-ys1)
+Skipping /mghpcc20260529b/1162.jpg (949.3 KB): the VM project (rcs-app1) is not the same as or a descendant of the file project (rcs-ys1)
+```
+
+The task ends as **finished with warnings**, not as failed, so a transfer that copied nothing can look like a success.  The skipped files are **not** copied.  The destination folder is still created: in this example `mghpcc20260529b` appeared on the VM's drive, but it is empty (the transfer window shows "Empty Directory").  This leftover empty folder is unexpected, because nothing from a rejected transfer should be left on the drive; treat it as a known issue and delete the empty folder if it is in the way.  Use **Filter logs** to find the lines, or **Download full logs** to save them.
+
+![Transfer task finished with 2 warnings: each skipped file is listed with the project mismatch message](images/transfer-project-mismatch-warnings.png)
+
+![The destination folder on the VM is empty after the transfer](images/transfer-project-mismatch-empty-folder.png)
+
+**What to check:**
+
+- **The file's project.**  In the Vault, the **Project** column shows the tag on each file or folder.
+- **The VM's project.**  The project tag is shown next to the VM's name in **Virtual Machines**.
+- **Which side is wrong.**  If the data belongs to another project, transfer it to a VM in that project.  Do not retag the data just to make a transfer work, because the tag is what keeps the data inside its project.  If the tag itself is wrong, ask the project manager or an admin to correct it.
+
+> **OBSERVED ON:** ys-testvm1 with tiCrypt versions F 2.19.4 / B 3.16.5 / C 4.1.3 (8 December 2026).  *(To confirm: who can change a file's project tag at BU; whether BU uses descendant projects.)*
 > **TO CONFIRM WITH THE SYSADMIN:** BU's team quota values, any device (GPU) quotas, and who to contact for a quota increase.
 
 ---
