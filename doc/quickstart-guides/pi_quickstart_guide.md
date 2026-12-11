@@ -35,7 +35,14 @@
 
 ## Setting up VM
 
+TODO: Write a section on three models for manageing VMs.
+1. PI creates and manages the VM
+2. PIP selects a subadmin to manage the VMs
+3. Researchers are responsible for creating their VMs.
+
 ### Create a VM
+
+TODO: Make external VM Quick start guide and link to it.
 
 1. Estimate how much storage you need (required for creating drives).  
 2. Go to the **Virtual Machines** tab and click **New VM**.  
